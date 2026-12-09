@@ -10,6 +10,10 @@ The project is part of my Fullstack Development education and gives me the oppor
 
 Product information is retrieved from the DummyJSON API and displayed dynamically on the website.
 
+## UI Design & Wireframes
+
+Wireframes showing the desktop/mobile layout and error handling states can be found in the `img/` folder.
+
 # Features
 
 The website will allow users to retrieve and display products with images, names, categories, and prices from an external API. Users will be able to filter products by category, sort products by price and title, and add products to a shopping cart. In the shopping cart, users will be able to increase or decrease product quantities, remove products, and view an automatically updated total price. The website will also include a simulated checkout process where users can complete an order and receive an order confirmation. To improve the user experience, the website will handle loading states and potential errors that may occur.
