@@ -9,7 +9,7 @@
 </head>
 
 <body>
-<!-- HEADER AND NAVIGATION -->
+	<!-- HEADER AND NAVIGATION -->
 	<header class="site-header">
 		<h1>GLOWE</h1>
 		<nav class="site-nav">
@@ -20,7 +20,24 @@
 			</ul>
 		</nav>
 	</header>
-		<script src="app.js"></script>
+
+	<!-- MAIN CONTENT -->
+	<main class="container">
+
+		<!-- ===== CONTROLS: SEARCH, FILTER, SORT & DISCOUNT ===== -->
+		<section class="controls" aria-label="Filter and sort products">
+
+			<!-- 1. SEARCH: Filter products by title -->
+			<div class="control-item">
+				<label for="searchInput">🔎:</label>
+			
+				<input type="text" id="searchInput" class="search-input" placeholder="Sök produkt..." />
+			</div>
+		</section>
+	</main>
+
+
+	<script src="app.js"></script>
 </body>
 
 </html>
