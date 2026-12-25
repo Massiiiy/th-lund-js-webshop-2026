@@ -1,11 +1,96 @@
 <!DOCTYPE html>
 <html lang="sv">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GLOWÉ</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>GLOWE</title>
+	<link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
-    
+	<!-- HEADER AND NAVIGATION -->
+	<header class="site-header">
+		<h1>GLOWE</h1>
+		<nav class="site-nav">
+			<ul>
+				<li><a href="index.html">Hem</a></li>
+				<li><a href="index.html">Produkter</a></li>
+				<li><a href="index.html">Kontakta oss</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<!-- MAIN CONTENT -->
+	<main class="container">
+
+		<!-- ===== CONTROLS: SEARCH, FILTER, SORT & DISCOUNT ===== -->
+		<section class="controls" aria-label="Filter and sort products">
+
+			<!-- 1. SEARCH: Filter products by title -->
+			<div class="control-item">
+				<label for="searchInput">🔎:</label>
+
+				<input type="text" id="searchInput" class="search-input" placeholder="Sök produkt..." />
+			</div>
+
+			<!-- 2. FILTER: Category -->
+			<div class="control-item">
+				<label for="filter-category">Kategori:</label>
+				<select id="filter-category">
+					<option value="alla">Alla kategorier</option>
+					<option value="hudvård">Hudvård</option>
+					<option value="hårvård">Hårvård</option>
+					<option value="smink">Smink</option>
+					<option value="parfymer">Parfymer</option>
+				</select>
+			</div>
+
+			<!-- 3. SORT: Price & alphabetical order  -->
+
+			<div class="control-item">
+				<label for="sort-price">Sortera:</label>
+				<select id="sort-price">
+					<option value="normal">Standard</option>
+					<option value="low-high">Pris: Lågt till Högt</option>
+					<option value="high-low">Pris: Högt till Lågt</option>
+					<option value="title-asc">Namn: A–Ö</option>
+					<option value="title-desc">Namn: Ö–A</option>
+				</select>
+			</div>
+
+		</section>
+
+        <!-- STATUS & ERROR MESSAGE  -->
+		<p id="status-message" class="status-message" aria-live="polite"></p>
+
+	    <!-- PRODUCT LIST -->
+		<section id="product-container" class="product-container" aria-label="Produkter"></section>
+ 
+		<!-- SHOPPING CART -->
+		<aside id="cart-section" class="cart-section" aria-label="Varukorg">
+			<h2>Din varukorg</h2>
+
+			<!-- JS renders cart items with +, - and Remove buttons here -->
+			<ul id="cart-items" class="cart-items">
+				<li>Varukorgen är tom.</li>
+			</ul>
+
+			<!-- Real-time total price -->
+			<p class="cart-total">
+				Totalsumma: <strong id="cart-total">0</strong> kr
+			</p>
+
+			<!-- Confirmation message or warning if cart is empty -->
+			<p id="cart-message" class="cart-message" aria-live="polite"></p>
+
+			<!-- Place order button -->
+			<button id="btn-order" type="button" class="btn-order">Beställ</button>
+		</aside>
+	</main>
+
+
+	<script src="app.js"></script>
 </body>
+
 </html>
