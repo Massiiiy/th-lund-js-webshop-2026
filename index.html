@@ -67,6 +67,26 @@
 	    <!-- PRODUCT LIST -->
 		<section id="product-container" class="product-container" aria-label="Produkter"></section>
  
+		<!-- SHOPPING CART -->
+		<aside id="cart-section" class="cart-section" aria-label="Varukorg">
+			<h2>Din varukorg</h2>
+
+			<!-- JS renders cart items with +, - and Remove buttons here -->
+			<ul id="cart-items" class="cart-items">
+				<li>Varukorgen är tom.</li>
+			</ul>
+
+			<!-- Real-time total price -->
+			<p class="cart-total">
+				Totalsumma: <strong id="cart-total">0</strong> kr
+			</p>
+
+			<!-- Confirmation message or warning if cart is empty -->
+			<p id="cart-message" class="cart-message" aria-live="polite"></p>
+
+			<!-- Place order button -->
+			<button id="btn-order" type="button" class="btn-order">Beställ</button>
+		</aside>
 	</main>
 
 
