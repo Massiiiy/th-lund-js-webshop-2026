@@ -2,6 +2,10 @@
 const productContainer = document.getElementById('product-container');
 const statusMessage = document.getElementById('status-message');
 
+const searchInput = document.getElementById('searchInput');
+const filterCategory = document.getElementById('filter-category');
+const sortPrice = document.getElementById('sort-price');
+
 // DummyJSON endpoints matching GLOWE categories
 const API_ENDPOINTS = [
 	'https://dummyjson.com/products/category/beauty',
@@ -108,3 +112,45 @@ function renderProducts(products) {
 
 // ===== 4. INITIALIZE APP =====
 fetchProducts();
+
+// ===== 3.5. SEARCH, FILTER & SORT (NON-MUTATING) =====
+function applyFiltersAndSort() {
+	// Always start from a shallow copy so allProducts is never mutated
+	let result = [...allProducts];
+
+	// 1. Search by product title (case-insensitive)
+	const searchTerm = searchInput.value.trim().toLowerCase();
+	if (searchTerm !== '') {
+		result = result.filter((product) =>
+			product.title.toLowerCase().includes(searchTerm)
+		);
+	}
+
+	// 2. Filter by category
+	const selectedCategory = filterCategory.value;
+	if (selectedCategory !== 'alla') {
+		result = result.filter(
+			(product) => product.category === selectedCategory
+		);
+	}
+
+	// 3. Sort by price or alphabetical order (A–Ö / Ö–A)
+	const sortOption = sortPrice.value;
+	if (sortOption === 'low-high') {
+		result.sort((a, b) => a.price - b.price);
+	} else if (sortOption === 'high-low') {
+		result.sort((a, b) => b.price - a.price);
+	} else if (sortOption === 'title-asc') {
+		result.sort((a, b) => a.title.localeCompare(b.title, 'sv'));
+	} else if (sortOption === 'title-desc') {
+		result.sort((a, b) => b.title.localeCompare(a.title, 'sv'));
+	}
+
+	// Re-render the filtered and sorted list
+	renderProducts(result);
+}
+
+// Listen for user input across all three controls
+searchInput.addEventListener('input', applyFiltersAndSort);
+filterCategory.addEventListener('change', applyFiltersAndSort);
+sortPrice.addEventListener('change', applyFiltersAndSort);
