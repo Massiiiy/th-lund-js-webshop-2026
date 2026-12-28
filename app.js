@@ -2,9 +2,19 @@
 const productContainer = document.getElementById('product-container');
 const statusMessage = document.getElementById('status-message');
 
-const searchInput = document.getElementById('searchInput');
-const filterCategory = document.getElementById('filter-category');
-const sortPrice = document.getElementById('sort-price');
+
+// DOM references for search, category filter and sorting controls
+const searchInput = document.getElementById('searchInput');          // Search field for filtering by product title
+const filterCategory = document.getElementById('filter-category');   // Dropdown for filtering by category
+const sortPrice = document.getElementById('sort-price');             // Dropdown for sorting by price or name
+
+// DOM references and state for the shopping cart
+const cartItemsList = document.getElementById('cart-items');
+const cartTotalEl = document.getElementById('cart-total');
+const cartMessage = document.getElementById('cart-message');
+const btnOrder = document.getElementById('btn-order');
+
+let cart = [];
 
 // DummyJSON endpoints matching GLOWE categories
 const API_ENDPOINTS = [
@@ -110,8 +120,6 @@ function renderProducts(products) {
 	productContainer.innerHTML = cardsHTML;
 }
 
-// ===== 4. INITIALIZE APP =====
-fetchProducts();
 
 // ===== 3.5. SEARCH, FILTER & SORT (NON-MUTATING) =====
 function applyFiltersAndSort() {
@@ -154,3 +162,123 @@ function applyFiltersAndSort() {
 searchInput.addEventListener('input', applyFiltersAndSort);
 filterCategory.addEventListener('change', applyFiltersAndSort);
 sortPrice.addEventListener('change', applyFiltersAndSort);
+
+// ===== 3.6. SHOPPING CART =====
+function addToCart(productId) {
+	const product = allProducts.find((item) => item.id === productId);
+	if (!product) return;
+
+	// Clear any previous cart warning or confirmation
+	cartMessage.textContent = '';
+
+	const existingItem = cart.find((item) => item.id === productId);
+	if (existingItem) {
+		existingItem.quantity += 1;
+	} else {
+		cart.push({
+			...product,
+			priceSek: Math.round(product.price * 10),
+			quantity: 1
+		});
+	}
+
+	renderCart();
+}
+
+function updateQuantity(productId, change) {
+	const item = cart.find((product) => product.id === productId);
+	if (!item) return;
+
+	item.quantity += change;
+
+	// Remove item if quantity drops to 0 or below
+	if (item.quantity <= 0) {
+		cart = cart.filter((product) => product.id !== productId);
+	}
+
+	renderCart();
+}
+
+function removeFromCart(productId) {
+	cart = cart.filter((product) => product.id !== productId);
+	renderCart();
+}
+
+function renderCart() {
+	if (cart.length === 0) {
+		cartItemsList.innerHTML = '<li>Varukorgen är tom.</li>';
+		cartTotalEl.textContent = '0';
+		return;
+	}
+
+	const itemsHTML = cart
+		.map((item) => {
+			const itemSubtotal = item.priceSek * item.quantity;
+			return `
+				<li class="cart-item">
+					<span class="cart-item-title">${item.title} (${itemSubtotal} kr)</span>
+					<div class="cart-item-actions">
+						<button type="button" data-action="decrease" data-id="${item.id}" aria-label="Minska antal">-</button>
+						<span class="cart-item-qty">${item.quantity}</span>
+						<button type="button" data-action="increase" data-id="${item.id}" aria-label="Öka antal">+</button>
+						<button type="button" data-action="remove" data-id="${item.id}">Ta bort</button>
+					</div>
+				</li>
+			`;
+		})
+		.join('');
+
+	cartItemsList.innerHTML = itemsHTML;
+
+	// Calculate total price in real time using .reduce()
+	const total = cart.reduce(
+		(sum, item) => sum + item.priceSek * item.quantity,
+		0
+	);
+	cartTotalEl.textContent = total;
+}
+
+// Listen for clicks on "Lägg i varukorg" buttons inside the product container
+productContainer.addEventListener('click', (event) => {
+	const button = event.target.closest('button[data-id]');
+	if (!button) return;
+
+	const productId = Number(button.dataset.id);
+	addToCart(productId);
+});
+
+// Listen for +, - and "Ta bort" clicks inside the cart list
+cartItemsList.addEventListener('click', (event) => {
+	const button = event.target.closest('button[data-action]');
+	if (!button) return;
+
+	const productId = Number(button.dataset.id);
+	const action = button.dataset.action;
+
+	if (action === 'increase') {
+		updateQuantity(productId, 1);
+	} else if (action === 'decrease') {
+		updateQuantity(productId, -1);
+	} else if (action === 'remove') {
+		removeFromCart(productId);
+	}
+});
+
+// Place order button
+btnOrder.addEventListener('click', () => {
+	if (cart.length === 0) {
+		cartMessage.textContent = 'Din varukorg är tom – lägg till en produkt först!';
+		return;
+	}
+
+	const total = cart.reduce(
+		(sum, item) => sum + item.priceSek * item.quantity,
+		0
+	);
+	cartMessage.textContent = `Tack för din beställning! Totalsumma: ${total} kr.`;
+	cart = [];
+	renderCart();
+});
+
+// ===== 6. INITIALIZE APP =====
+fetchProducts();
